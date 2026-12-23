@@ -113,4 +113,9 @@
   .copy-code-button {
     opacity: 1;
   }
+
+  /* 늘 보이는 복사 버튼(8px + 32px)이 첫 줄을 가리지 않게 한다 */
+  .notion .notion-code {
+    padding-top: 44px;
+  }
 }

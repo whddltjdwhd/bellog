@@ -349,12 +349,16 @@ export function createHalftone(
     event.preventDefault();
     renderer = null;
     pauseFrames();
+    // 끊긴 canvas는 브라우저가 불투명한 흰색으로 칠해 글자를 가린다.
+    canvas.style.visibility = "hidden";
   };
 
   const handleContextRestored = () => {
     renderer = createRenderer(gl);
-    renderer?.setDots(dots);
+    if (!renderer) return;
+    renderer.setDots(dots);
     draw();
+    canvas.style.visibility = "";
     resumeFrames();
   };
 
