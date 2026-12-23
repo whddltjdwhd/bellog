@@ -80,8 +80,8 @@ export default async function PostList() {
 - `app/page.tsx` - Home page (fetches recent posts)
 - `app/posts/page.tsx` - Posts list (fetches all posts)
 - `app/posts/[slug]/page.tsx` - Post detail (fetches single post)
-- `PostList` component - Renders static post grid
-- `PostCard` component - Static card rendering
+- `PostArchiveView` component - Renders the post list by year
+- `PostRow` component - Static row rendering
 
 ## Client Components
 
@@ -135,10 +135,9 @@ export function InteractiveCard() {
 ### Examples in Bellog
 
 **Client Components:**
-- `Navbar.tsx` - Scroll detection, theme toggle
-- `Intro.tsx` - TypeAnimation, framer-motion
+- `RotatingHeadline.tsx` - framer-motion
+- `HalftoneCanvas.tsx` - WebGL, pointer events
 - `NotionToc.tsx` - Scroll spy, active section tracking
-- `template.tsx` - Page transition animations
 - `ThemeToggle.tsx` - next-themes integration
 - `ProgressBar.tsx` - Scroll progress tracking
 - `GiscusComments.tsx` - Comment system (requires client JS)
@@ -407,9 +406,9 @@ If any checkbox is true, use "use client". Otherwise, keep as Server Component.
 **SEO:** Good (but requires hydration)
 
 **Example:**
-- `Navbar.tsx` (Client): ~5 KB
-- `Intro.tsx` with framer-motion (Client): ~30 KB
-- `PostList` (Server): 0 KB
+- `ThemeToggle.tsx` (Client): ~5 KB
+- `RotatingHeadline.tsx` with framer-motion (Client): ~30 KB
+- `PostHeader` (Server): 0 KB
 
 ## Best Practices
 

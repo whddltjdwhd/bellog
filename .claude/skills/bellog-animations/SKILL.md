@@ -39,7 +39,7 @@ Use for lists, grids, and groups of elements.
 
 **When to use:** Animating multiple items that should appear in sequence
 
-**Example from Intro.tsx:**
+**Example:**
 ```typescript
 const container = {
   hidden: { opacity: 0 },
@@ -84,7 +84,7 @@ Use for decorative elements, background shapes, ambient animations.
 
 **When to use:** Creating organic, perpetual movement
 
-**Example from Intro.tsx:**
+**Example:**
 ```typescript
 const blobVariants = {
   initial: {
@@ -123,7 +123,7 @@ Use for route changes, content swapping.
 
 **When to use:** Navigating between pages or major content changes
 
-**Example from template.tsx:**
+**Example:**
 ```typescript
 <motion.div
   initial={{ opacity: 0, y: 20 }}

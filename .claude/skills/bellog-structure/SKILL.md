@@ -15,7 +15,6 @@ This skill defines the file structure, naming conventions, and organization patt
 │   ├── app/                    # Next.js App Router
 │   │   ├── layout.tsx          # Root layout with fonts & metadata
 │   │   ├── page.tsx            # Home page
-│   │   ├── template.tsx        # Page transition wrapper
 │   │   ├── providers.tsx       # Client-side providers
 │   │   ├── posts/
 │   │   │   ├── page.tsx        # All posts page
@@ -31,34 +30,36 @@ This skill defines the file structure, naming conventions, and organization patt
 │   │   ├── common/             # App-wide shared components
 │   │   │   ├── Navbar.tsx
 │   │   │   ├── Footer.tsx
-│   │   │   ├── Intro.tsx
-│   │   │   ├── Header.tsx
+│   │   │   ├── ProgressBar.tsx
+│   │   │   └── ...
+│   │   ├── home/               # Home-only components
+│   │   │   ├── Hero.tsx
+│   │   │   ├── HalftoneCanvas.tsx
 │   │   │   └── ...
 │   │   ├── posts/              # Post-specific components
-│   │   │   ├── PostCard.tsx
-│   │   │   ├── PostList.tsx
+│   │   │   ├── PostArchive.tsx
+│   │   │   ├── PostRow.tsx
 │   │   │   ├── PostRenderer.tsx
 │   │   │   ├── NotionToc.tsx
 │   │   │   └── ...
 │   │   └── ui/                 # Low-level UI primitives
-│   │       ├── Tag.tsx
-│   │       ├── ThemeToggle.tsx
-│   │       ├── switch.tsx
-│   │       └── ...
+│   │       └── ThemeToggle.tsx
 │   │
 │   ├── hooks/                  # Custom React hooks
 │   │   ├── useScrollSpy.ts
-│   │   ├── useTocObserver.ts
-│   │   └── useHeadings.ts
+│   │   ├── useWordRotation.ts
+│   │   └── useWordWidths.ts
 │   │
 │   ├── lib/                    # Business logic & utilities
 │   │   ├── notion.ts           # Notion API client
 │   │   ├── posts.ts            # Post data fetching
-│   │   ├── tags.ts             # Tag utilities
+│   │   ├── posts-view.ts       # Pure helpers for the post list
+│   │   ├── *.test.ts           # node:test unit tests (pnpm test)
 │   │   └── utils.ts            # General utilities
 │   │
 │   ├── constants/              # Shared constants
-│   │   └── ui.ts               # UI-related constants
+│   │   ├── home.ts             # Home copy, career and links
+│   │   └── site.ts             # Site-wide constants
 │   │
 │   ├── types/                  # TypeScript types
 │   │   └── index.d.ts          # Global type definitions
@@ -200,7 +201,7 @@ app/api/revalidate/revalidate.ts
 
 **Q: Is it a constant value?**
 - Yes → `/src/constants/`
-  - UI-related → `/src/constants/ui.ts`
+  - Home copy → `/src/constants/home.ts`
   - API-related → `/src/constants/api.ts`
 
 **Q: Is it a TypeScript type?**
@@ -218,26 +219,23 @@ app/api/revalidate/revalidate.ts
 
 Components used across multiple pages:
 - Layout components (Navbar, Footer)
-- Page sections (Intro, Header)
 - Shared widgets (ProgressBar)
 
 **Examples:**
 - `Navbar.tsx` - Site navigation
 - `Footer.tsx` - Site footer
-- `Intro.tsx` - Hero section with animations
 - `ProgressBar.tsx` - Scroll progress indicator
-- `Header.tsx` - Page headers
 
 ### Post Components (`/src/components/posts/`)
 
 Components specific to blog posts:
 - Post rendering (PostRenderer)
 - Post navigation (NotionToc, PostNavigation)
-- Post lists (PostList, PostCard)
+- Post lists (PostArchive, PostRow)
 
 **Examples:**
-- `PostCard.tsx` - Individual post preview
-- `PostList.tsx` - Grid of post cards
+- `PostArchive.tsx` - Post list with the tag filter
+- `PostRow.tsx` - One post in the list
 - `PostRenderer.tsx` - Notion content renderer
 - `NotionToc.tsx` - Table of contents
 - `PostNavigation.tsx` - Previous/Next navigation
@@ -251,10 +249,7 @@ Low-level, reusable UI primitives:
 - Shadcn/ui components
 
 **Examples:**
-- `Tag.tsx` - Tag display
-- `TagList.tsx` - Tag filtering
 - `ThemeToggle.tsx` - Dark/light mode toggle
-- `switch.tsx` - Radix UI switch (shadcn/ui)
 
 ## File Templates
 

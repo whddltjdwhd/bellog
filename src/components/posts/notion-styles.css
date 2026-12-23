@@ -60,6 +60,11 @@
   outline-offset: 4px;
 }
 
+/* 뒤에 떠다니는 빛이 비쳐야 한다 */
+.notion-app {
+  background: transparent;
+}
+
 .notion-page-scroller {
   min-height: 0;
 }

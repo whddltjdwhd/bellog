@@ -69,12 +69,13 @@
 │   ├── posts/          # 블로그 포스트
 │   └── api/            # API 엔드포인트
 ├── components/
-│   ├── common/         # 공통 컴포넌트 (Navbar, Footer, Intro)
-│   ├── posts/          # 포스트 전용 (PostCard, NotionToc)
-│   └── ui/             # UI 프리미티브 (Tag, ThemeToggle)
-├── hooks/              # 커스텀 훅 (useScrollSpy, useTocObserver)
-├── lib/                # 비즈니스 로직 (notion.ts, posts.ts)
-├── constants/          # 공유 상수 (ui.ts)
+│   ├── common/         # 공통 컴포넌트 (Navbar, Footer, ProgressBar)
+│   ├── home/           # 홈 전용 (Hero, HalftoneCanvas, CareerList)
+│   ├── posts/          # 포스트 전용 (PostArchive, PostRenderer, NotionToc)
+│   └── ui/             # UI 프리미티브 (ThemeToggle)
+├── hooks/              # 커스텀 훅 (useScrollSpy, useWordRotation)
+├── lib/                # 비즈니스 로직 (notion.ts, posts.ts)과 순수 함수 테스트 (*.test.ts)
+├── constants/          # 공유 상수 (home.ts, site.ts)
 ├── types/              # TypeScript 타입 정의
 └── styles/             # 글로벌 스타일
 ```
@@ -156,7 +157,7 @@ export function Interactive() {
 
 ### 명명 규칙
 
-- **Components:** PascalCase (PostCard.tsx)
+- **Components:** PascalCase (PostRow.tsx)
 - **Hooks:** camelCase with 'use' prefix (useScrollSpy.ts)
 - **Utils:** camelCase (notion.ts, posts.ts)
 - **Constants:** SCREAMING_SNAKE_CASE
@@ -330,6 +331,9 @@ pnpm lint
 
 # Type 검사
 npx tsc --noEmit
+
+# 순수 함수 테스트 (Node 내장 테스트 기능, src/lib/*.test.ts)
+pnpm test
 ```
 
 ---
@@ -337,23 +341,23 @@ npx tsc --noEmit
 ## 📚 핵심 참고 파일
 
 **애니메이션:**
-- `/src/components/common/Intro.tsx` - Framer Motion 패턴
-- `/src/app/template.tsx` - 페이지 전환
+- `/src/components/home/RotatingHeadline.tsx` - Framer Motion 패턴
+- `/src/components/home/HalftoneCanvas.tsx` - WebGL 망점
 
 **Hooks:**
 - `/src/hooks/useScrollSpy.ts` - 스크롤 감지
-- `/src/hooks/useTocObserver.ts` - IntersectionObserver
+- `/src/hooks/useWordRotation.ts` - 화면에 보일 때만 도는 타이머
 
 **Notion:**
 - `/src/lib/notion.ts` - API 클라이언트
 - `/src/lib/posts.ts` - 캐싱된 데이터 fetching
 
 **테마:**
-- `/src/styles/global.css` - CSS 변수 정의
+- `/src/styles/global.css` - CSS 변수 정의, 공통 폭 `page-inset`과 12칸 격자 `page-grid`, 분기점 `wide`(901px)와 `wider`(1200px)
 - `tailwind.config.ts` - TailwindCSS 설정
 
 **상수:**
-- `/src/constants/ui.ts` - UI 관련 상수
+- `/src/constants/home.ts` - 홈 문장과 커리어, 링크
 
 ---
 
