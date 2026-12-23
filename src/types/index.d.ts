@@ -9,10 +9,3 @@ export interface Post {
   tags: string[];
   status: PostStatus;
 }
-
-export interface TagProps {
-  tagName: string;
-  variant?: "large" | "small";
-  selected?: boolean;
-  counts: number;
-}

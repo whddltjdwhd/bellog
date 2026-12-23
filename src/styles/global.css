@@ -155,6 +155,7 @@
 }
 
 @theme {
+  --breakpoint-wide: 901px;
   --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
   --font-heading: "Pretendard Variable", Pretendard, system-ui, sans-serif;
 }
