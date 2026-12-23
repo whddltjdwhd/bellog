@@ -1,77 +1,64 @@
-import { useEffect, useRef, useState, useCallback } from "react";
-import { SCROLL_SPY_OFFSET } from "@/constants/ui";
+import { useEffect, useState } from "react";
+import { findActiveHeading, type HeadingPosition } from "@/lib/active-heading";
 
-interface HeadingElementPosition {
-  id: string;
-  top: number;
+// 목차를 눌러 화면 위 32px에 멈춘 제목이 두 줄이어도 기준선을 지난 것으로 본다.
+const READING_LINE = 140;
+
+function measureHeadings(content: Element): HeadingPosition[] {
+  return Array.from(
+    content.querySelectorAll<HTMLElement>(".notion-h[data-id]")
+  )
+    .filter((heading) => heading.getClientRects().length > 0)
+    .map((heading) => ({
+      id: heading.dataset.id ?? "",
+      top: heading.getBoundingClientRect().top + window.scrollY,
+    }));
 }
 
-const useScrollSpy = () => {
-  const hElementPositions = useRef<HeadingElementPosition[]>([]);
-  const rafId = useRef<number>(0);
-  const [activeId, setActiveId] = useState<string>("");
-
-  const updatePositions = useCallback(() => {
-    const headers = Array.from(
-      document.querySelectorAll<HTMLElement>(".notion-h")
-    ).filter((header) => header.dataset.id);
-
-    hElementPositions.current = headers.map((header) => ({
-      id: header.dataset.id as string,
-      top: header.offsetTop,
-    }));
-  }, []);
-
-  const computeActiveId = useCallback(() => {
-    const scrollY = window.scrollY;
-    let currentActiveId = "";
-
-    if (hElementPositions.current.length === 0) {
-      setActiveId("");
-      return;
-    }
-
-    for (let i = 0; i < hElementPositions.current.length; i++) {
-      const { id, top } = hElementPositions.current[i];
-      if (scrollY >= top - SCROLL_SPY_OFFSET) {
-        currentActiveId = id;
-      } else {
-        break;
-      }
-    }
-    setActiveId(currentActiveId);
-  }, []);
-
-  const handleScroll = useCallback(() => {
-    if (rafId.current) return;
-    rafId.current = requestAnimationFrame(() => {
-      computeActiveId();
-      rafId.current = 0;
-    });
-  }, [computeActiveId]);
-
-  const handleResize = useCallback(() => {
-    updatePositions();
-    computeActiveId();
-  }, [updatePositions, computeActiveId]);
+export default function useScrollSpy(): string | null {
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
-    updatePositions();
-    computeActiveId();
+    const content = document.querySelector(".notion-page-content-inner");
+    if (!content) return;
 
+    let headings: HeadingPosition[] = [];
+    let rafId = 0;
+
+    const updateActiveId = () => {
+      rafId = 0;
+      const { scrollY, innerHeight } = window;
+      const isAtBottom =
+        scrollY > 0 &&
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+
+      setActiveId(
+        findActiveHeading(
+          headings,
+          isAtBottom ? Infinity : scrollY + READING_LINE
+        )
+      );
+    };
+
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(updateActiveId);
+    };
+
+    const resizeObserver = new ResizeObserver(() => {
+      headings = measureHeadings(content);
+      updateActiveId();
+    });
+
+    resizeObserver.observe(content);
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleResize);
 
     return () => {
+      resizeObserver.disconnect();
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleResize);
-      if (rafId.current) {
-        cancelAnimationFrame(rafId.current);
-      }
+      cancelAnimationFrame(rafId);
     };
-  }, [updatePositions, computeActiveId, handleScroll, handleResize]);
+  }, []);
 
   return activeId;
-};
-
-export default useScrollSpy;
+}

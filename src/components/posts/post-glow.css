@@ -1,0 +1,91 @@
+.post-glow {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.post-glow i {
+  --size: max(64vw, 560px);
+  --opacity: calc(0.3 * var(--glow-strength));
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    hsl(var(--color) / var(--opacity)),
+    hsl(var(--color) / calc(var(--opacity) * 0.74)) 30%,
+    hsl(var(--color) / calc(var(--opacity) * 0.3)) 62%,
+    hsl(var(--color) / calc(var(--opacity) * 0.08)) 84%,
+    hsl(var(--color) / 0)
+  );
+  will-change: transform;
+}
+
+.post-glow i:nth-child(1) {
+  --color: var(--glow-a);
+  animation: post-glow-a 26s ease-in-out infinite;
+}
+
+.post-glow i:nth-child(2) {
+  --color: var(--glow-b);
+  animation: post-glow-b 32s ease-in-out infinite;
+}
+
+.post-glow i:nth-child(3) {
+  --size: max(46vw, 420px);
+  --color: var(--glow-c);
+  --opacity: calc(0.34 * var(--glow-strength));
+  animation: post-glow-c 38s ease-in-out infinite;
+}
+
+@keyframes post-glow-a {
+  0%,
+  100% {
+    transform: translate(48vw, -30vh);
+  }
+  33% {
+    transform: translate(8vw, -8vh);
+  }
+  66% {
+    transform: translate(62vw, 34vh);
+  }
+}
+
+@keyframes post-glow-b {
+  0%,
+  100% {
+    transform: translate(-26vw, 38vh);
+  }
+  40% {
+    transform: translate(30vw, 52vh);
+  }
+  70% {
+    transform: translate(-14vw, -24vh);
+  }
+}
+
+@keyframes post-glow-c {
+  0%,
+  100% {
+    transform: translate(20vw, 60vh);
+  }
+  35% {
+    transform: translate(70vw, 20vh);
+  }
+  70% {
+    transform: translate(4vw, -10vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-glow i:nth-child(n) {
+    animation-delay: -6s;
+    animation-play-state: paused;
+  }
+}

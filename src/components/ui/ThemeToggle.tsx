@@ -1,28 +1,30 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
-import { Switch } from "@/components/ui/switch";
-import { Sun, Moon } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
+
+const ICON_CLASS = "size-[17px] transition-opacity duration-200 ease-in-out";
 
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
-
-  const isDark = resolvedTheme === "dark";
 
   return (
-    <label className="flex items-center gap-2 select-none cursor-pointer">
-      <Sun className={`h-4 w-4 ${isDark ? "opacity-40" : "opacity-100"}`} />
-      <Switch
-        checked={isDark}
-        onCheckedChange={(v) => setTheme(v ? "dark" : "light")}
-        className="cursor-pointer"
+    <button
+      type="button"
+      aria-label="밝은 화면과 어두운 화면 바꾸기"
+      title="밝은 화면과 어두운 화면 바꾸기"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="flex h-11 cursor-pointer items-center gap-2 px-2.5"
+    >
+      <Sun aria-hidden className={`${ICON_CLASS} dark:opacity-[.42]`} />
+      <span
+        aria-hidden
+        className="relative h-5 w-9 rounded-full bg-foreground/48 transition-colors duration-200 ease-in-out after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-background after:transition-transform after:duration-200 after:ease-in-out dark:bg-primary dark:after:translate-x-4"
       />
-      <Moon className={`h-4 w-4 ${isDark ? "opacity-100" : "opacity-40"}`} />
-    </label>
+      <Moon
+        aria-hidden
+        className={`${ICON_CLASS} opacity-[.42] dark:opacity-100`}
+      />
+    </button>
   );
 }

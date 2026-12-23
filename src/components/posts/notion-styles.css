@@ -1,142 +1,423 @@
-/* ------------------ */
-/* Notion X Overrides */
-/* ------------------ */
-
-/* 기본 페이지 레이아웃 조정 */
-.notion-container .notion-page {
-  width: 100% !important;
-  padding: 0 !important;
-  margin-top: 0 !important;
-}
-
+/*
+ * react-notion-x는 .dark-mode로 테마를 가르는데, 이 class는 화면이 뜬 뒤에야 붙는다.
+ * 라이브러리 변수를 우리 변수로 바꿔 처음부터 맞는 색이 나오게 한다.
+ */
 .notion {
-  background-color: transparent !important;
+  --fg-color: hsl(var(--foreground));
+  --fg-color-0: hsl(var(--border));
+  --fg-color-1: hsl(var(--border));
+  --fg-color-2: hsl(var(--muted-foreground));
+  --fg-color-3: hsl(var(--muted-foreground));
+  --fg-color-4: hsl(var(--foreground));
+  --fg-color-5: hsl(var(--border));
+  --fg-color-6: hsl(var(--foreground));
+  --fg-color-7: hsl(var(--muted-foreground));
+  --fg-color-icon: hsl(var(--muted-foreground));
+  --bg-color: hsl(var(--background));
+  --bg-color-0: hsl(var(--soft));
+  --bg-color-1: hsl(var(--soft));
+  --bg-color-2: hsl(var(--panel));
+  --select-color-1: hsl(var(--primary));
+  --notion-red_background: color-mix(in srgb, var(--notion-red) 20%, transparent);
+  --notion-pink_background: color-mix(in srgb, var(--notion-pink) 20%, transparent);
+  --notion-blue_background: color-mix(in srgb, var(--notion-blue) 20%, transparent);
+  --notion-purple_background: color-mix(in srgb, var(--notion-purple) 20%, transparent);
+  --notion-teal_background: color-mix(in srgb, var(--notion-teal) 20%, transparent);
+  --notion-yellow_background: color-mix(in srgb, var(--notion-yellow) 20%, transparent);
+  --notion-orange_background: color-mix(in srgb, var(--notion-orange) 20%, transparent);
+  --notion-brown_background: color-mix(in srgb, var(--notion-brown) 20%, transparent);
+  --notion-gray_background: color-mix(in srgb, var(--notion-gray) 20%, transparent);
+  --notion-red_background_co: color-mix(in srgb, var(--notion-red) 12%, transparent);
+  --notion-pink_background_co: color-mix(in srgb, var(--notion-pink) 12%, transparent);
+  --notion-blue_background_co: color-mix(in srgb, var(--notion-blue) 12%, transparent);
+  --notion-purple_background_co: color-mix(in srgb, var(--notion-purple) 12%, transparent);
+  --notion-teal_background_co: color-mix(in srgb, var(--notion-teal) 12%, transparent);
+  --notion-yellow_background_co: color-mix(in srgb, var(--notion-yellow) 12%, transparent);
+  --notion-orange_background_co: color-mix(in srgb, var(--notion-orange) 12%, transparent);
+  --notion-brown_background_co: color-mix(in srgb, var(--notion-brown) 12%, transparent);
+  --notion-gray_background_co: color-mix(in srgb, var(--notion-gray) 12%, transparent);
+
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.8;
 }
 
-/* 2. 비디오, 이미지 등 에셋 레이아웃 조정 */
-/* Layout Shift 방지 - 이미지 dimension은 OptimizedNotionImage에서 인라인으로 적용 */
-.notion-asset-wrapper {
+.dark .notion {
+  --notion-red: rgb(255 115 105);
+  --notion-pink: rgb(226 85 161);
+  --notion-blue: rgb(82 156 202);
+  --notion-purple: rgb(154 109 215);
+  --notion-teal: rgb(77 171 154);
+  --notion-yellow: rgb(255 220 73);
+  --notion-orange: rgb(255 163 68);
+  --notion-brown: rgb(147 114 100);
+  --notion-gray: rgb(151 154 155);
+}
+
+/* 라이브러리가 지운 키보드 선택 표시를 되살린다 */
+.notion :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* 뒤에 떠다니는 빛이 비쳐야 한다 */
+.notion-app {
+  background: transparent;
+}
+
+.notion-page-scroller {
+  min-height: 0;
+}
+
+.notion-container .notion-page {
   width: 100%;
-  margin: 2rem 0;
-  position: relative;
+  margin: 0 !important;
+  padding: 0;
 }
 
-.notion-asset-wrapper div {
-  width: 100%;
-  position: relative;
-}
-
-/* 이미지 컨테이너 기본 스타일 */
-.notion-asset-wrapper-image,
-.notion-asset-wrapper-full {
-  position: relative;
-  overflow: hidden;
-  /* aspect-ratio는 OptimizedNotionImage에서 동적으로 설정됨 */
-}
-
-/* 이미지 로딩 skeleton */
-.notion-asset-wrapper::before {
-  content: '';
-  display: block;
-  background: hsl(var(--muted));
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  animation: notion-image-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  z-index: -1;
-  border-radius: 0.5rem;
-}
-
-/* 이미지가 로드되면 skeleton 숨김 */
-.notion-asset-wrapper:has(img)::before {
+/* 제목은 PostHeader가 그린다. 라이브러리는 빈 h1을 남긴다 */
+.notion-title {
   display: none;
 }
 
-/* 이미지가 컨테이너를 올바르게 채우도록 설정 */
-.notion-image,
-.notion-asset-wrapper img {
-  width: 100%;
-  height: auto;
+/* flex에서는 위아래 여백이 겹치지 않고 더해진다 */
+.notion-page-content-inner {
   display: block;
-  object-fit: cover;
 }
 
-/* Skeleton 애니메이션 */
-@keyframes notion-image-pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
+.notion-page-content-inner > :first-child {
+  margin-top: 0;
 }
 
-.notion-code {
-  position: relative;
-  background: hsl(var(--muted));
-  color: hsl(var(--foreground));
-  border-radius: 0.5rem;
-  margin: 1rem 0;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier,
-    monospace;
+.notion :is(.notion-text, .notion-h, .notion-quote, .notion-callout-text, .notion-list li, .notion-asset-caption, .notion-link) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
-.notion-code > code {
+.notion b {
+  font-weight: 700;
+}
+
+.notion-text {
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.notion-blank {
+  height: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* 제목 */
+.notion-h {
   display: block;
-  overflow-x: auto;
-  padding: 0 0.5rem;
-  white-space: pre;
+  padding: 0;
+  scroll-margin-top: 32px;
+  text-wrap: balance;
 }
 
-.notion-code .notion-code-copy {
-  position: absolute;
-  top: 0.8rem;
-  right: 0.8rem;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.2s ease-in-out;
+.notion-header-anchor {
+  top: -32px;
 }
 
-.notion-code:hover .notion-code-copy {
+.notion-hash-link:focus-visible {
   opacity: 1;
 }
 
-.notion-quote {
-  background: hsl(var(--muted) / 0.5);
-  border-left: 3px solid hsl(var(--primary));
-  padding: 0.8rem 1.25rem;
-  margin: 1.2rem 0;
-  border-radius: 0 6px 6px 0;
-  font-size: 0.8rem;
-  line-height: 1.6;
+.notion-h1,
+.notion-h2 {
+  margin: 68px 0 18px;
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
 }
 
-.notion-quote div {
-  color: hsl(var(--foreground));
+.notion-h3,
+.notion-h4 {
+  margin: 44px 0 12px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
 }
 
-/* 링크 멘션 아이콘 스타일 */
+.notion-h2 + .notion-h3 {
+  margin-top: 28px;
+}
+
+/* 목록 */
+.notion-list {
+  width: 100%;
+  margin: 0 0 22px;
+  padding: 0;
+}
+
+/* 번호 목록은 항목마다 따로 그려지기도 해서 항목 간격과 맞춘다 */
+.notion-list-numbered + .notion-list-numbered {
+  margin-top: -12px;
+}
+
+.notion-list .notion-list {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.notion-list li {
+  position: relative;
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.notion-list-disc {
+  list-style: none;
+}
+
+.notion-list-disc > li {
+  padding-left: 22px;
+}
+
+.notion-list-disc > li::before {
+  content: "";
+  position: absolute;
+  top: 0.76em;
+  left: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(var(--halftone-a));
+}
+
+.notion-list-numbered > li {
+  margin-left: 26px;
+  padding-left: 2px;
+}
+
+.notion-list-numbered > li::marker {
+  color: hsl(var(--primary));
+  font-weight: 700;
+}
+
+/* 링크 */
+.notion-link,
+.notion-link-mention-title {
+  border: 0;
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  opacity: 1;
+}
+
+.notion-link-mention,
+.notion-link-mention-link {
+  display: inline;
+}
+
+/* 그림이 깨지면 대체 문구의 줄 수만큼 문단이 벌어져서 overflow로 막는다 */
 .notion-link-mention-icon {
+  display: inline-block;
   width: 16px;
   height: 16px;
-  border-radius: 3px;
-  vertical-align: middle;
-  margin-right: 4px;
+  margin-right: 0.4em;
+  border-radius: 4px;
+  overflow: hidden;
+  vertical-align: -0.12em;
 }
 
-/* 링크 미리보기 푸터 아이콘 */
+.notion-link-mention-provider {
+  margin-right: 0.4em;
+  color: hsl(var(--muted-foreground));
+  font-size: inherit;
+}
+
+.notion-link-mention-title {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.notion-link-mention-card {
+  border-color: hsl(var(--border));
+  line-height: 1.5;
+}
+
 .notion-link-mention-preview-icon {
   width: 14px;
   height: 14px;
   border-radius: 2px;
 }
 
-/* 텍스트 스타일 조정 */
-.notion-text,
-.notion-list-item {
-  line-height: 2;
+.notion-inline-code {
+  padding: 0.16em 0.4em;
+  border-radius: 6px;
+  background: hsl(var(--panel));
+  color: hsl(var(--foreground));
+  font:
+    500 0.87em/1.5 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+
+/* 그림과 동영상 */
+.notion-asset-wrapper {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 26px 0 36px;
+}
+
+/* 폭과 정렬은 라이브러리가 인라인 스타일로 넣는다 */
+.notion-asset-wrapper-image > div {
+  height: auto !important;
+  align-self: flex-start !important;
+}
+
+.notion-asset-wrapper-image img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: hsl(var(--image-surface));
+}
+
+.notion-asset-wrapper-video > div {
+  align-self: flex-start !important;
+  overflow: hidden;
+  border-radius: 14px;
+  background: hsl(var(--soft));
+}
+
+.notion-asset-wrapper-video video {
+  width: 100%;
+  height: 100%;
+}
+
+.notion-asset-caption {
+  padding: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 단 */
+.notion-row {
+  margin: 26px 0 36px;
+}
+
+.notion-column {
+  min-width: 0;
+  padding: 0;
+}
+
+.notion-spacer {
+  flex-shrink: 0;
+}
+
+/* 인용, 콜아웃, 북마크, 구분선 */
+.notion-quote {
+  margin: 4px 0 30px;
+  padding: 20px 24px;
+  border: 0;
+  border-radius: 14px;
+  background: hsl(var(--soft));
+  color: color-mix(
+    in srgb,
+    hsl(var(--foreground)) 84%,
+    hsl(var(--background))
+  );
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.notion-callout {
+  margin: 6px 0 30px;
+  padding: 18px 24px;
+  border: 0;
+  border-radius: 14px;
+  background: hsl(var(--panel));
+  font-weight: 600;
+}
+
+.notion-callout-text:first-child {
+  margin-left: 0;
+}
+
+.notion-callout-text > :last-child,
+.notion-quote > :last-child {
+  margin-bottom: 0;
+}
+
+.notion .notion-bookmark {
+  margin: 4px 0 26px;
+  border: 0;
+  border-radius: 14px;
+  background: hsl(var(--soft));
+}
+
+.notion-bookmark > div:first-child {
+  padding: 16px 24px;
+}
+
+.notion-bookmark-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.notion-bookmark:hover .notion-bookmark-title {
+  color: hsl(var(--primary));
+}
+
+.notion-bookmark-description,
+.notion-bookmark-link-text {
+  color: hsl(var(--muted-foreground));
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 1;
+}
+
+.notion-bookmark-description {
+  height: auto;
+  max-height: 3em;
+}
+
+.notion-hr {
+  margin: 30px 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+@media (max-width: 900px) {
+  .notion {
+    font-size: 16.5px;
+  }
+
+  .notion-h1,
+  .notion-h2 {
+    margin-top: 56px;
+    font-size: 25px;
+  }
+
+  .notion-h3,
+  .notion-h4 {
+    margin-top: 36px;
+    font-size: 20px;
+  }
+
+  .notion-quote,
+  .notion-callout {
+    padding: 16px 18px;
+  }
+}
+
+/* 라이브러리는 640px부터 단을 세로로 쌓는다 */
+@media (max-width: 640px) {
+  .notion-row {
+    gap: 26px;
+  }
 }
 
 /* Notion 간단 표 */
@@ -147,8 +428,10 @@
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
-  border: 0;
-  margin: 1rem 0;
+  border: 1px solid hsl(var(--border));
+  border-radius: 14px;
+  margin: 8px 0 32px;
+  font-size: 15px;
 }
 
 /* display: block 인 표 안에서 tbody 가 실제 표 레이아웃을 맡는다 */
@@ -168,4 +451,18 @@
 .notion-simple-table td {
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+/* 바깥 테두리는 표가 그리므로 칸은 안쪽 선만 그린다 */
+.notion-simple-table td {
+  padding: 10px 16px;
+  border-width: 0 1px 1px 0;
+}
+
+.notion-simple-table td:last-child {
+  border-right: 0;
+}
+
+.notion-simple-table tr:last-child td {
+  border-bottom: 0;
 }

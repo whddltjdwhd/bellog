@@ -2,10 +2,14 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
 import { getAllPosts, getPostView } from "@/lib/posts";
+import Footer from "@/components/common/Footer";
+import PostGlow from "@/components/posts/PostGlow";
+import PostHeader from "@/components/posts/PostHeader";
 import PostNavigation from "@/components/posts/PostNavigation";
 import GiscusComments from "@/components/posts/GiscusComments";
 import PostRenderer from "@/components/posts/PostRenderer";
 import NotionToc from "@/components/posts/NotionToc";
+import NotionTocFold from "@/components/posts/NotionTocFold";
 import ScrollProgress from "@/components/common/ProgressBar";
 import { getPostRecordMap } from "@/lib/notion";
 import { getTableOfContents } from "@/lib/table-of-contents";
@@ -90,6 +94,7 @@ export default async function Page({ params }: PageProps) {
 
   // 2. 포스트 내용(recordMap) fetch
   const recordMap = await getPostRecordMap(post.id);
+  const tableOfContents = getTableOfContents(recordMap);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -107,7 +112,7 @@ export default async function Page({ params }: PageProps) {
   };
 
   return (
-    <article className="w-full flex flex-col justify-center items-center mt-[100px] mb-20">
+    <article className="relative w-full">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -115,38 +120,40 @@ export default async function Page({ params }: PageProps) {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <PostGlow />
       <ScrollProgress />
-      <section className="relative w-full max-w-[1300px] grid grid-cols-1 md:grid-cols-12 gap-4">
-        <div className="hidden md:block md:col-span-1"></div>
-        <main className="py-8 px-4 md:col-span-8">
-          <header className="w-full mb-8">
-            <h1 className="text-4xl font-bold font-heading mb-4 text-foreground">
-              {post.title}
-            </h1>
-            <p className="text-muted-foreground">{post.date}</p>
-            <div className="flex gap-2 mt-4">
-              {post.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-0.5 rounded-full bg-secondary text-secondary-foreground text-sm font-medium border border-border/50"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </header>
-          <PostRenderer recordMap={recordMap} />
-          {!isUnlisted && (
-            <>
-              <PostNavigation prev={prevPost} next={nextPost} />
+      <main>
+        <PostHeader post={post} />
+        <div className="page-inset page-grid w-full">
+          <aside className="wide:col-start-10 wide:col-end-[-1] wide:row-start-1">
+            <NotionToc tableOfContents={tableOfContents} />
+          </aside>
+          <div className="col-span-full pt-7 wide:col-start-1 wide:col-end-10 wide:row-start-1 wide:pt-10 wider:col-start-3">
+            <NotionTocFold tableOfContents={tableOfContents} />
+            <PostRenderer recordMap={recordMap} />
+          </div>
+        </div>
+      </main>
+      {!isUnlisted && (
+        <>
+          <PostNavigation prev={prevPost} next={nextPost} />
+          <section
+            aria-labelledby="comments-title"
+            className="page-inset page-grid w-full pt-[clamp(56px,6vw,88px)]"
+          >
+            <div className="col-span-full wide:col-start-1 wide:col-end-10 wider:col-start-3">
+              <h2
+                id="comments-title"
+                className="mb-3.5 text-2xl font-extrabold tracking-[-0.04em]"
+              >
+                댓글
+              </h2>
               <GiscusComments />
-            </>
-          )}
-        </main>
-        <aside className="hidden md:block md:col-span-3 sticky top-32 h-fit py-8 pr-3">
-          <NotionToc tableOfContents={getTableOfContents(recordMap)} />
-        </aside>
-      </section>
+            </div>
+          </section>
+        </>
+      )}
+      <Footer />
     </article>
   );
 }

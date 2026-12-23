@@ -18,22 +18,20 @@ export default function GiscusComments() {
   }
 
   return (
-    <div className="mt-8">
-      <Giscus
-        id="comments"
-        repo={GISCUS_CONFIG.repo}
-        repoId={GISCUS_CONFIG.repoId}
-        category={GISCUS_CONFIG.category}
-        categoryId={GISCUS_CONFIG.categoryId}
-        mapping="pathname"
-        strict="0"
-        reactionsEnabled="1"
-        emitMetadata="0"
-        inputPosition="top"
-        theme={resolvedTheme === "dark" ? "dark" : "light"}
-        lang="ko"
-        loading="lazy"
-      />
-    </div>
+    <Giscus
+      id="comments"
+      repo={GISCUS_CONFIG.repo}
+      repoId={GISCUS_CONFIG.repoId}
+      category={GISCUS_CONFIG.category}
+      categoryId={GISCUS_CONFIG.categoryId}
+      mapping="pathname"
+      strict="0"
+      reactionsEnabled="1"
+      emitMetadata="0"
+      inputPosition="top"
+      theme={resolvedTheme === "dark" ? "dark" : "light"}
+      lang="ko"
+      loading="lazy"
+    />
   );
 }

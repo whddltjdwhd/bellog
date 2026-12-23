@@ -41,18 +41,12 @@ const config: Config = {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
-        github: {
-          DEFAULT: "hsl(var(--github-bg))",
-          border: "hsl(var(--github-border))",
-          text: "hsl(var(--github-text))",
-          subtext: "hsl(var(--github-subtext))",
+        panel: {
+          DEFAULT: "hsl(var(--panel))",
+          foreground: "hsl(var(--panel-foreground))",
         },
-        velog: {
-          DEFAULT: "hsl(var(--velog-bg))",
-          border: "hsl(var(--velog-border))",
-          text: "hsl(var(--velog-text))",
-          subtext: "hsl(var(--velog-subtext))",
-        },
+        soft: "hsl(var(--soft))",
+        "velog-accent": "hsl(var(--velog-accent))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

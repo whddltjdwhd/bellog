@@ -1,14 +1,11 @@
 "use client";
 
-import { createContext, useContext } from "react";
-
-interface ImageDimensions {
-  width: number;
-  height: number;
-  aspectRatio?: number;
-}
-
-type ImageDimensionsMap = Map<string, ImageDimensions>;
+import { createContext, useContext, type ReactNode } from "react";
+import {
+  findImageDimensions,
+  type ImageDimensions,
+  type ImageDimensionsMap,
+} from "@/lib/extract-image-dimensions";
 
 const ImageDimensionsContext = createContext<ImageDimensionsMap>(new Map());
 
@@ -16,7 +13,7 @@ export function ImageDimensionsProvider({
   children,
   dimensions,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   dimensions: ImageDimensionsMap;
 }) {
   return (
@@ -27,19 +24,5 @@ export function ImageDimensionsProvider({
 }
 
 export function useImageDimensions(src: string): ImageDimensions | undefined {
-  const dimensionsMap = useContext(ImageDimensionsContext);
-
-  // Try exact match first
-  if (dimensionsMap.has(src)) {
-    return dimensionsMap.get(src);
-  }
-
-  // Try to find by URL matching (handle different protocols or query params)
-  for (const [url, dimensions] of dimensionsMap.entries()) {
-    if (src.includes(url) || url.includes(src)) {
-      return dimensions;
-    }
-  }
-
-  return undefined;
+  return findImageDimensions(useContext(ImageDimensionsContext), src);
 }
