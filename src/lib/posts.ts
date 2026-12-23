@@ -4,7 +4,6 @@ import { unstable_cache } from "next/cache";
 
 import {
   getAllPostsFromNotion,
-  getPostBySlugFromNotion,
   getUnlistedPostBySlugFromNotion,
 } from "./notion";
 
@@ -20,21 +19,6 @@ export const getAllPosts = cache(
       tags: ["notion"],
     }
   )
-);
-
-export const getPostBySlug = cache(
-  async (slug: string): Promise<Post | null> => {
-    return unstable_cache(
-      async () => {
-        return await getPostBySlugFromNotion(slug);
-      },
-      [`post-${slug}`],
-      {
-        revalidate: 3600,
-        tags: [`post-${slug}`, "notion"],
-      }
-    )();
-  }
 );
 
 export const getUnlistedPostBySlug = cache(

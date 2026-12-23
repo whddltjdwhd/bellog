@@ -110,12 +110,13 @@ Array<{
 #### 2. Get Post by Slug
 
 ```typescript
-import { getPostBySlugFromNotion } from '@/lib/notion';
+import { getAllPosts } from '@/lib/posts';
 
-const post = await getPostBySlugFromNotion('my-post-slug');
+const posts = await getAllPosts();
+const post = posts.find((p) => p.slug === 'my-post-slug');
 ```
 
-**Returns:** Single post object or `null` if not found
+**Returns:** Single post object or `undefined` if not found
 
 #### 3. Get Post Content (RecordMap)
 
@@ -554,10 +555,10 @@ export const getPostContent = cache(
 ### 2. Parallel Fetching
 
 ```typescript
-// Fetch multiple posts in parallel
-const [post1, post2] = await Promise.all([
-  getPostBySlug('slug-1'),
-  getPostBySlug('slug-2')
+// Fetch multiple post contents in parallel
+const [recordMap1, recordMap2] = await Promise.all([
+  getPostRecordMap(postId1),
+  getPostRecordMap(postId2)
 ]);
 ```
 
@@ -643,8 +644,7 @@ import { getAllPosts } from '@/lib/posts';
 const posts = await getAllPosts();
 
 // Fetch single post
-import { getPostBySlugFromNotion } from '@/lib/notion';
-const post = await getPostBySlugFromNotion('slug');
+const post = posts.find((p) => p.slug === 'slug');
 
 // Fetch post content
 import { getPostRecordMap } from '@/lib/notion';
