@@ -216,12 +216,14 @@
   display: inline;
 }
 
+/* 그림이 깨지면 대체 문구의 줄 수만큼 문단이 벌어져서 overflow로 막는다 */
 .notion-link-mention-icon {
   display: inline-block;
   width: 16px;
   height: 16px;
   margin-right: 0.4em;
   border-radius: 4px;
+  overflow: hidden;
   vertical-align: -0.12em;
 }
 
