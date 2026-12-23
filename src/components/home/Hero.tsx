@@ -1,12 +1,11 @@
 import CareerList from "@/components/home/CareerList";
 import GithubLink from "@/components/home/GithubLink";
-import RotatingHeadline from "@/components/home/RotatingHeadline";
+import HeroStage from "@/components/home/HeroStage";
 import VelogLink from "@/components/home/VelogLink";
 
 export default function Hero() {
   return (
-    <section className="page-inset relative flex h-svh max-h-[1100px] min-h-[740px] w-full flex-col justify-between pt-[72px] pb-10 min-[561px]:min-h-[900px] wide:min-h-[620px] wide:pb-14">
-      <RotatingHeadline />
+    <HeroStage>
       <div className="relative mt-[22px] flex flex-col gap-5 wide:page-grid wide:mt-0 wide:items-end wide:gap-y-0">
         <div
           data-halftone-quiet
@@ -31,6 +30,6 @@ export default function Hero() {
           <VelogLink />
         </div>
       </div>
-    </section>
+    </HeroStage>
   );
 }

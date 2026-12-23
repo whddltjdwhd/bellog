@@ -41,10 +41,10 @@ export default function RotatingHeadline({
       className="relative mt-auto -indent-[0.023em] text-[min(9.3vw,72px)] leading-[1.2] font-extrabold tracking-[-0.055em] wide:my-auto wide:text-[min(7.5vw,13.2svh,124px)]"
     >
       <span className="sr-only">{HEADLINE.spoken}</span>
-      <span aria-hidden data-halftone-quiet className={ROW_CLASS}>
+      <span aria-hidden data-halftone-quiet="line" className={ROW_CLASS}>
         {HEADLINE.before}
       </span>
-      <span aria-hidden data-halftone-quiet className={ROW_CLASS}>
+      <span aria-hidden data-halftone-quiet="line" className={ROW_CLASS}>
         <span
           style={widths ? { width: `${widths[wordIndex]}em` } : undefined}
           className="relative -mx-[0.07em] box-content inline-block h-[1.2em] overflow-hidden px-[0.07em] align-top indent-0 transition-[width] duration-[550ms] ease-[ease-in-out]"
@@ -66,7 +66,7 @@ export default function RotatingHeadline({
         </span>{" "}
         {HEADLINE.noun}
       </span>
-      <span aria-hidden data-halftone-quiet className={ROW_CLASS}>
+      <span aria-hidden data-halftone-quiet="line" className={ROW_CLASS}>
         {HEADLINE.after}
       </span>
     </h1>
