@@ -1,0 +1,116 @@
+.post-code {
+  position: relative;
+  width: 100%;
+  margin: 8px 0 32px;
+}
+
+.notion .notion-code {
+  margin: 0;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: hsl(var(--soft));
+  color: hsl(var(--foreground));
+  font:
+    14.5px/1.75 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.notion-code code {
+  font: inherit;
+}
+
+.notion-code .notion-code-copy {
+  display: none;
+}
+
+.copy-code-button {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 1;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: hsl(var(--soft));
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 32px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.copy-code-button:hover {
+  color: hsl(var(--foreground));
+}
+
+.post-code:hover .copy-code-button,
+.copy-code-button:focus-visible {
+  opacity: 1;
+}
+
+.token.comment {
+  color: hsl(var(--code-comment));
+}
+
+.token:is(.punctuation, .operator) {
+  color: hsl(var(--code-punctuation));
+}
+
+.token:is(.class-name, .maybe-class-name, .builtin, .known-class-name) {
+  color: hsl(var(--code-type));
+}
+
+.token:is(.string, .template-string, .regex) {
+  color: hsl(var(--code-string));
+}
+
+.token:is(.number, .boolean, .constant, .null, .nil) {
+  color: hsl(var(--code-number));
+}
+
+.token:is(.parameter, .literal-property) {
+  color: hsl(var(--code-parameter));
+}
+
+.token.property-access {
+  color: hsl(var(--foreground));
+}
+
+.token.function {
+  color: hsl(var(--code-function));
+}
+
+.token.keyword {
+  color: hsl(var(--code-keyword));
+}
+
+.token.tag {
+  color: hsl(var(--code-type));
+}
+
+.token.attr-name {
+  color: hsl(var(--code-parameter));
+}
+
+.token.interpolation-punctuation {
+  color: hsl(var(--code-keyword));
+}
+
+@media (max-width: 900px) {
+  .notion .notion-code {
+    padding: 18px;
+    font-size: 13.5px;
+  }
+}
+
+@media (hover: none) {
+  .copy-code-button {
+    opacity: 1;
+  }
+}

@@ -12,9 +12,6 @@ import "react-notion-x/src/styles.css";
 // custom notion styles
 import "./notion-styles.css";
 
-// code block theme
-import "prism-themes/themes/prism-material-oceanic.css";
-
 // used for rendering equations (optional)
 import "katex/dist/katex.min.css";
 
@@ -24,9 +21,7 @@ import { OptimizedNotionImage } from "./OptimizedNotionImage";
 import { ImageDimensionsProvider } from "./ImageDimensionsContext";
 import { extractImageDimensions } from "@/lib/extract-image-dimensions";
 
-const Code = dynamic(() =>
-  import("react-notion-x/build/third-party/code").then((m) => m.Code)
-);
+const PostCode = dynamic(() => import("./PostCode"));
 
 const Equation = dynamic(() =>
   import("react-notion-x/build/third-party/equation").then((m) => m.Equation)
@@ -60,7 +55,6 @@ const PostRenderer = ({ recordMap }: PostRendererProps) => {
 
   const isDarkMode = isMounted && resolvedTheme === "dark";
 
-  // Extract image dimensions from recordMap
   const imageDimensions = useMemo(
     () => extractImageDimensions(recordMap),
     [recordMap]
@@ -75,10 +69,11 @@ const PostRenderer = ({ recordMap }: PostRendererProps) => {
         fullPage={true}
         darkMode={isDarkMode}
         className="notion-container"
+        forceCustomImages
         components={{
           nextLink: Link,
           nextImage: OptimizedNotionImage,
-          Code,
+          Code: PostCode,
           Equation,
           Modal,
           Pdf,

@@ -1,86 +1,48 @@
-import { ExtendedRecordMap } from "notion-types";
+import type { ExtendedRecordMap } from "notion-types";
 import { getBlockValue } from "notion-utils";
 
-interface ImageDimensions {
+export interface ImageDimensions {
   width: number;
   height: number;
-  aspectRatio?: number;
 }
 
-/**
- * Extract image dimensions from Notion recordMap
- * Returns a Map of image URL -> dimensions
- */
+/** 블록 id와 원본 주소로 찾을 수 있는 그림 크기 */
+export type ImageDimensionsMap = Map<string, ImageDimensions>;
+
 export function extractImageDimensions(
   recordMap: ExtendedRecordMap
-): Map<string, ImageDimensions> {
-  const dimensionsMap = new Map<string, ImageDimensions>();
+): ImageDimensionsMap {
+  const dimensionsMap: ImageDimensionsMap = new Map();
 
-  if (!recordMap.block) {
-    return dimensionsMap;
-  }
-
-  // Iterate through all blocks
   Object.values(recordMap.block).forEach((blockWrapper) => {
     const block = getBlockValue(blockWrapper?.value);
+    if (block?.type !== "image") return;
 
-    if (!block || block.type !== "image") {
-      return;
-    }
+    const width = block.format?.block_width;
+    // Notion의 비율은 CSS와 반대로 세로를 가로로 나눈 값이다.
+    const heightPerWidth = block.format?.block_aspect_ratio;
+    if (!width || !heightPerWidth) return;
 
-    // Extract image URL
-    const source = block.properties?.source;
-    let imageUrl: string | undefined;
+    const dimensions = {
+      width: Math.round(width),
+      height: Math.round(width * heightPerWidth),
+    };
+    const source = block.properties?.source?.[0]?.[0];
 
-    if (Array.isArray(source) && source[0] && Array.isArray(source[0])) {
-      imageUrl = source[0][0];
-    }
-
-    if (!imageUrl) {
-      return;
-    }
-
-    // Extract dimensions from format
-    const format = block.format;
-    if (!format) {
-      return;
-    }
-
-    const width = format.block_width;
-    const height = format.block_height;
-    const aspectRatio = format.block_aspect_ratio;
-
-    // If we have explicit width and height
-    if (width && height) {
-      dimensionsMap.set(imageUrl, {
-        width,
-        height,
-        aspectRatio,
-      });
-      return;
-    }
-
-    // If we have aspect ratio, calculate dimensions
-    if (aspectRatio && width) {
-      dimensionsMap.set(imageUrl, {
-        width,
-        height: Math.round(width / aspectRatio),
-        aspectRatio,
-      });
-      return;
-    }
-
-    // If we only have aspect ratio
-    if (aspectRatio) {
-      // Use a standard width (e.g., 1200px)
-      const standardWidth = 1200;
-      dimensionsMap.set(imageUrl, {
-        width: standardWidth,
-        height: Math.round(standardWidth / aspectRatio),
-        aspectRatio,
-      });
-    }
+    dimensionsMap.set(block.id, dimensions);
+    if (source) dimensionsMap.set(source, dimensions);
   });
 
   return dimensionsMap;
+}
+
+export function findImageDimensions(
+  dimensionsMap: ImageDimensionsMap,
+  src: string
+): ImageDimensions | undefined {
+  // Notion을 거치는 그림 주소에는 블록 id가 붙는다.
+  const query = src.split("?")[1];
+  const blockId = new URLSearchParams(query).get("id");
+
+  return dimensionsMap.get(src) ?? dimensionsMap.get(blockId ?? "");
 }
