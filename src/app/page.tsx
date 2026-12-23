@@ -8,6 +8,7 @@ export default async function Home() {
   const slicedPosts = posts.slice(0, 5);
 
   return (
+    <div className="flex w-full flex-col items-center">
     <div className="flex flex-col justify-between items-center gap-[10px] w-full max-w-[1010px]">
       <Intro />
       <div className="w-full px-4">
@@ -17,8 +18,9 @@ export default async function Home() {
           </h1>
         </div>
         <PostList posts={slicedPosts} />
-        <Footer />
       </div>
+    </div>
+      <Footer />
     </div>
   );
 }

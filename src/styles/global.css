@@ -164,6 +164,17 @@
     word-break: keep-all;
     overflow-wrap: break-word;
   }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
 }
 
 /* %는 부모 폭을 기준으로 계산되므로 조상이 모두 w-full이어야 한다 */
