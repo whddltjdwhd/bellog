@@ -1,36 +1,29 @@
 "use client";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 export default function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
-  const rafId = useRef<number | null>(null);
-  const isScheduled = useRef(false);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let rafId = 0;
+
     const updateProgress = () => {
-      const scrollTop =
-        window.pageYOffset || document.documentElement.scrollTop;
+      rafId = 0;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
+      const ratio =
+        docHeight <= 0
+          ? 0
+          : Math.min(1, Math.max(0, window.scrollY / docHeight));
 
-      if (docHeight <= 0) {
-        setProgress(0);
-      } else {
-        const scrolled = Math.min(
-          100,
-          Math.max(0, (scrollTop / docHeight) * 100)
-        );
-        setProgress(scrolled);
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${ratio})`;
       }
-
-      isScheduled.current = false;
     };
 
     const handleScroll = () => {
-      if (!isScheduled.current) {
-        isScheduled.current = true;
-        rafId.current = requestAnimationFrame(updateProgress);
-      }
+      if (rafId) return;
+      rafId = requestAnimationFrame(updateProgress);
     };
 
     updateProgress();
@@ -39,19 +32,16 @@ export default function ScrollProgress() {
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      if (rafId.current !== null) {
-        cancelAnimationFrame(rafId.current);
-      }
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
 
   return (
     <div className="fixed top-0 left-0 w-full h-1 z-50 bg-transparent">
       <div
-        style={{
-          width: `${progress}%`,
-        }}
-        className="h-full bg-primary will-change-[width]"
+        ref={barRef}
+        style={{ transform: "scaleX(0)" }}
+        className="h-full w-full origin-left bg-primary will-change-transform"
       />
     </div>
   );

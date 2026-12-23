@@ -8,6 +8,7 @@ import PostRenderer from "@/components/posts/PostRenderer";
 import NotionToc from "@/components/posts/NotionToc";
 import ScrollProgress from "@/components/common/ProgressBar";
 import { getPostRecordMap } from "@/lib/notion";
+import { getTableOfContents } from "@/lib/table-of-contents";
 import { SITE_URL, SITE_AUTHOR } from "@/constants/site";
 
 export async function generateStaticParams() {
@@ -143,7 +144,7 @@ export default async function Page({ params }: PageProps) {
           )}
         </main>
         <aside className="hidden md:block md:col-span-3 sticky top-32 h-fit py-8 pr-3">
-          <NotionToc recordMap={recordMap} />
+          <NotionToc tableOfContents={getTableOfContents(recordMap)} />
         </aside>
       </section>
     </article>
