@@ -3,6 +3,7 @@ import { Metadata } from "next";
 
 import { getAllPosts, getPostView } from "@/lib/posts";
 import Footer from "@/components/common/Footer";
+import PostGlow from "@/components/posts/PostGlow";
 import PostHeader from "@/components/posts/PostHeader";
 import PostNavigation from "@/components/posts/PostNavigation";
 import GiscusComments from "@/components/posts/GiscusComments";
@@ -119,6 +120,7 @@ export default async function Page({ params }: PageProps) {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <PostGlow />
       <ScrollProgress />
       <main>
         <PostHeader post={post} />
