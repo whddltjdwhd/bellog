@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { findActiveHeading, type HeadingPosition } from "@/lib/active-heading";
 
-// 목차를 눌러 화면 위 32px에 멈춘 제목이 두 줄이어도 기준선을 지난 것으로 본다.
+// 목차를 눌러 화면 위 80px에 멈춘 제목이 두 줄이어도 기준선을 지난 것으로 본다.
 const READING_LINE = 140;
 
 function measureHeadings(content: Element): HeadingPosition[] {

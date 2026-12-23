@@ -27,7 +27,7 @@ export default function PostArchiveView({
   return (
     <section
       id="posts"
-      className="page-inset w-full -scroll-mt-6 pt-[clamp(72px,7vw,112px)]"
+      className="page-inset w-full pt-[clamp(72px,7vw,112px)]"
     >
       <div className="mb-[clamp(28px,3.4vw,48px)] flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <Heading className="-indent-[0.024em] text-[clamp(32px,3.6vw,48px)] leading-[1.2] font-extrabold tracking-[-0.05em]">
