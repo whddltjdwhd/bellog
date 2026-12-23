@@ -5,7 +5,12 @@ import { ProgressProvider } from "@bprogress/next/app";
 
 const Providers = ({ children }: { children: React.ReactNode }) => {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+    >
       <ProgressProvider
         height="4px"
         color="hsl(var(--primary))"

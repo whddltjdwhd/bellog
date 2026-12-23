@@ -41,6 +41,12 @@ const config: Config = {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
+        panel: {
+          DEFAULT: "hsl(var(--panel))",
+          foreground: "hsl(var(--panel-foreground))",
+        },
+        soft: "hsl(var(--soft))",
+        "velog-accent": "hsl(var(--velog-accent))",
         github: {
           DEFAULT: "hsl(var(--github-bg))",
           border: "hsl(var(--github-border))",

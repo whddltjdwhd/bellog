@@ -1,36 +1,70 @@
 @import "tailwindcss";
+@import "./pretendard.css";
 @config "../../tailwind.config.ts";
 
 :root {
-  --background: 0 0% 98%;
-  --foreground: 240 10% 3.9%;
+  --background: 240 5% 96%;
+  --foreground: 240 4% 16%;
 
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
+  --card: 0 0% 98%;
+  --card-foreground: 240 4% 16%;
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
+  --popover: 0 0% 98%;
+  --popover-foreground: 240 4% 16%;
 
-  --primary: 262 83% 58%; /* Reverting to a vibrant purple for brand */
-  --primary-foreground: 210 40% 98%;
+  --primary: 263 70% 50%;
+  --primary-foreground: 240 5% 96%;
 
-  --secondary: 240 5% 96%; /* Neutral gray for tags */
-  --secondary-foreground: 240 6% 10%;
+  --secondary: 240 5% 90%;
+  --secondary-foreground: 240 4% 16%;
 
-  --muted: 240 5% 96%;
-  --muted-foreground: 240 4% 46%;
+  --muted: 240 5% 90%;
+  --muted-foreground: 240 1% 34%;
 
-  --accent: 240 5% 96%; /* Light gray for hovers */
-  --accent-foreground: 240 6% 10%;
+  --accent: 240 5% 90%;
+  --accent-foreground: 240 4% 16%;
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 240 6% 90%;
-  --input: 240 6% 90%;
-  --ring: 262 83% 58%;
+  --border: 240 3% 85%;
+  --input: 240 3% 85%;
+  --ring: 263 70% 50%;
 
   --radius: 0.5rem;
+
+  /* 커리어 칸과 문장 속 코드 */
+  --panel: 240 6% 88%;
+  --panel-foreground: 240 2% 32%;
+
+  /* 코드, 인용, 이전 글과 다음 글 카드 */
+  --soft: 240 2% 91%;
+
+  /* 투명한 그림도 읽히도록 두 테마 모두 밝은 바탕 */
+  --image-surface: 240 5% 96%;
+
+  /* 홈의 망점 */
+  --halftone-a: 262 83% 58%;
+  --halftone-b: 240 5% 65%;
+  --halftone-c: 252 95% 85%;
+
+  /* 글 페이지에 떠다니는 빛 */
+  --glow-a: 255 92% 76%;
+  --glow-b: 240 5% 65%;
+  --glow-c: 252 95% 85%;
+  --glow-strength: 0.64;
+
+  /* 코드 강조 */
+  --code-keyword: 263 70% 50%;
+  --code-function: 223 73% 45%;
+  --code-type: 174 81% 23%;
+  --code-string: 97 58% 26%;
+  --code-number: 20 88% 35%;
+  --code-parameter: 326 45% 38%;
+  --code-comment: 240 4% 40%;
+  --code-punctuation: 240 4% 35%;
+
+  --velog-accent: 160 60% 40%;
 
   /* Github Colors (Light Mode - Darker for visibility) */
   --github-bg: 240 5% 96%; /* Light Gray */
@@ -46,33 +80,66 @@
 }
 
 .dark {
-  --background: 240 6% 10%; /* Soft Dark (Zinc 900) */
-  --foreground: 240 5% 96%;
+  --background: 240 6% 13%;
+  --foreground: 240 6% 90%;
 
-  --card: 240 6% 13%;
-  --card-foreground: 240 5% 96%;
+  --card: 240 6% 16%;
+  --card-foreground: 240 6% 90%;
 
-  --popover: 240 6% 13%;
-  --popover-foreground: 240 5% 96%;
+  --popover: 240 6% 16%;
+  --popover-foreground: 240 6% 90%;
 
-  --primary: 263 70% 50%; /* Deep Purple */
-  --primary-foreground: 210 40% 98%;
+  --primary: 255 92% 80%;
+  --primary-foreground: 240 6% 13%;
 
-  --secondary: 240 4% 16%; /* Dark Gray for tags */
-  --secondary-foreground: 0 0% 98%;
+  --secondary: 240 4% 20%;
+  --secondary-foreground: 240 6% 90%;
 
-  --muted: 240 4% 18%;
-  --muted-foreground: 240 5% 65%;
+  --muted: 240 4% 20%;
+  --muted-foreground: 240 2% 72%;
 
-  --accent: 240 4% 16%; /* Dark Gray for hovers */
-  --accent-foreground: 0 0% 98%;
+  --accent: 240 4% 20%;
+  --accent-foreground: 240 6% 90%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 240 5% 26%;
-  --input: 240 5% 26%;
-  --ring: 240 5% 65%;
+  --border: 240 2% 24%;
+  --input: 240 2% 24%;
+  --ring: 255 92% 80%;
+
+  /* 커리어 칸과 문장 속 코드 */
+  --panel: 240 4% 26%;
+  --panel-foreground: 240 3% 76%;
+
+  /* 코드, 인용, 이전 글과 다음 글 카드 */
+  --soft: 240 4% 18%;
+
+  /* 투명한 그림도 읽히도록 두 테마 모두 밝은 바탕 */
+  --image-surface: 240 5% 96%;
+
+  /* 홈의 망점 */
+  --halftone-a: 259 84% 63%;
+  --halftone-b: 240 5% 65%;
+  --halftone-c: 252 95% 85%;
+
+  /* 글 페이지에 떠다니는 빛 */
+  --glow-a: 259 84% 63%;
+  --glow-b: 240 6% 54%;
+  --glow-c: 255 87% 70%;
+  --glow-strength: 0.46;
+
+  /* 코드 강조 */
+  --code-keyword: 254 94% 82%;
+  --code-function: 219 100% 78%;
+  --code-type: 171 52% 64%;
+  --code-string: 96 46% 69%;
+  --code-number: 22 82% 73%;
+  --code-parameter: 330 63% 79%;
+  --code-comment: 240 5% 63%;
+  --code-punctuation: 240 7% 71%;
+
+  --velog-accent: 150 40% 60%;
 
   /* Github Colors (Dark Mode - Lighter for visibility) */
   --github-bg: 240 4% 16%;
@@ -88,6 +155,24 @@
 }
 
 @theme {
-  --font-heading: "Outfit", sans-serif;
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --font-heading: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
+
+/* %는 부모 폭을 기준으로 계산되므로 조상이 모두 w-full이어야 한다 */
+@utility page-inset {
+  padding-inline: max(clamp(20px, 3.4vw, 48px), calc((100% - 1280px) / 2));
+}
+
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
 }
