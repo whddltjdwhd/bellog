@@ -1,25 +1,12 @@
 import CareerList from "@/components/home/CareerList";
 import GithubLink from "@/components/home/GithubLink";
+import RotatingHeadline from "@/components/home/RotatingHeadline";
 import VelogLink from "@/components/home/VelogLink";
-import { HEADLINE } from "@/constants/home";
-
-const ROW_CLASS = "block w-max max-w-full whitespace-nowrap";
 
 export default function Hero() {
   return (
     <section className="page-inset relative flex h-svh max-h-[1100px] min-h-[740px] w-full flex-col justify-between pt-[72px] pb-10 min-[561px]:min-h-[900px] wide:min-h-[620px] wide:pb-14">
-      <h1 className="relative mt-auto -indent-[0.023em] text-[min(9.3vw,72px)] leading-[1.2] font-extrabold tracking-[-0.055em] wide:my-auto wide:text-[min(7.5vw,13.2svh,124px)]">
-        <span className="sr-only">{HEADLINE.spoken}</span>
-        <span aria-hidden className={ROW_CLASS}>
-          {HEADLINE.before}
-        </span>
-        <span aria-hidden className={ROW_CLASS}>
-          {HEADLINE.words[0]} {HEADLINE.noun}
-        </span>
-        <span aria-hidden className={ROW_CLASS}>
-          {HEADLINE.after}
-        </span>
-      </h1>
+      <RotatingHeadline />
       <div className="relative mt-[22px] flex flex-col gap-5 wide:page-grid wide:mt-0 wide:items-end wide:gap-y-0">
         <div
           data-halftone-quiet
