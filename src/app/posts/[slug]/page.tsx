@@ -109,7 +109,10 @@ export default async function Page({ params }: PageProps) {
     <article className="w-full flex flex-col justify-center items-center mt-[100px] mb-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          // 제목이나 설명에 </script>가 있어도 태그가 닫히지 않게 이스케이프
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <ScrollProgress />
       <section className="relative w-full max-w-[1300px] grid grid-cols-1 md:grid-cols-12 gap-4">
