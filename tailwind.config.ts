@@ -47,18 +47,6 @@ const config: Config = {
         },
         soft: "hsl(var(--soft))",
         "velog-accent": "hsl(var(--velog-accent))",
-        github: {
-          DEFAULT: "hsl(var(--github-bg))",
-          border: "hsl(var(--github-border))",
-          text: "hsl(var(--github-text))",
-          subtext: "hsl(var(--github-subtext))",
-        },
-        velog: {
-          DEFAULT: "hsl(var(--velog-bg))",
-          border: "hsl(var(--velog-border))",
-          text: "hsl(var(--velog-text))",
-          subtext: "hsl(var(--velog-subtext))",
-        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

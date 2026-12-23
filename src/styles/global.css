@@ -65,18 +65,6 @@
   --code-punctuation: 240 4% 35%;
 
   --velog-accent: 160 60% 40%;
-
-  /* Github Colors (Light Mode - Darker for visibility) */
-  --github-bg: 240 5% 96%; /* Light Gray */
-  --github-border: 240 6% 85%; /* Darker Border */
-  --github-text: 240 10% 3.9%; /* Almost Black */
-  --github-subtext: 240 4% 46%; /* Muted Gray */
-
-  /* Velog Colors (Light Mode - Darker Green/Teal) */
-  --velog-bg: 150 20% 96%; /* Very Light Teal */
-  --velog-border: 160 30% 85%; /* Visible Teal Border */
-  --velog-text: 160 80% 20%; /* Dark Teal */
-  --velog-subtext: 160 60% 40%; /* Medium Teal */
 }
 
 .dark {
@@ -140,18 +128,6 @@
   --code-punctuation: 240 7% 71%;
 
   --velog-accent: 150 40% 60%;
-
-  /* Github Colors (Dark Mode - Lighter for visibility) */
-  --github-bg: 240 4% 16%;
-  --github-border: 240 4% 20%;
-  --github-text: 0 0% 98%;
-  --github-subtext: 240 5% 65%;
-
-  /* Velog Colors (Dark Mode) */
-  --velog-bg: 160 20% 10%;
-  --velog-border: 160 20% 15%;
-  --velog-text: 150 50% 80%;
-  --velog-subtext: 150 40% 60%;
 }
 
 @theme {
