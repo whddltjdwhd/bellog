@@ -1,5 +1,7 @@
 import { Client } from "@notionhq/client";
 import { NotionAPI } from "notion-client";
+import { ExtendedRecordMap } from "notion-types";
+import { getBlockValue } from "notion-utils";
 import { Post } from "@/types";
 import {
   PageObjectResponse,
@@ -84,14 +86,30 @@ export const getAllPostsFromNotion = async (): Promise<Post[]> => {
   return pages.map((page) => buildPostFromPage(page));
 };
 
-export const getPostRecordMap = async (pageId: string) => {
+// crdt_data는 Notion 동시 편집용 기록이라 렌더링에 쓰이지 않는데,
+// recordMap이 클라이언트로 직렬화되면서 HTML 용량의 대부분을 차지한다.
+function removeCrdtData(recordMap: ExtendedRecordMap): ExtendedRecordMap {
+  Object.values(recordMap.block).forEach((blockWrapper) => {
+    const block = getBlockValue(blockWrapper?.value);
+    if (block) Reflect.deleteProperty(block, "crdt_data");
+  });
+
+  return recordMap;
+}
+
+export const getPostRecordMap = async (
+  pageId: string
+): Promise<ExtendedRecordMap> => {
   const maxAttempts = 3;
   let lastError: unknown;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       // getCustomEmojis는 authToken을 공식 API(api.notion.com)에 Bearer로 보낸다.
       // 여기 authToken은 token_v2 쿠키라 인증에 실패하므로 기본값(false)을 명시해 둔다.
-      return await notionX.getPage(pageId, { fetchCustomEmojis: false });
+      const recordMap = await notionX.getPage(pageId, {
+        fetchCustomEmojis: false,
+      });
+      return removeCrdtData(recordMap);
     } catch (error) {
       lastError = error;
       if (attempt < maxAttempts) {
@@ -100,37 +118,6 @@ export const getPostRecordMap = async (pageId: string) => {
     }
   }
   throw lastError ?? new Error(`Failed to fetch recordMap for ${pageId}`);
-};
-
-export const getPostBySlugFromNotion = async (
-  slug: string
-): Promise<Post | null> => {
-  const databaseId = process.env.NOTION_DATABASE_ID;
-
-  if (!databaseId) {
-    throw new Error("NOTION_DATABASE_ID is not defined");
-  }
-
-  const response: QueryDatabaseResponse = await notion.databases.query({
-    database_id: databaseId,
-    filter: {
-      property: "slug",
-      rich_text: {
-        equals: slug,
-      },
-    },
-  });
-
-  if (response.results.length === 0) {
-    return null;
-  }
-
-  const page = response.results[0];
-  if (!("properties" in page)) {
-    return null;
-  }
-
-  return buildPostFromPage(page as PageObjectResponse, slug);
 };
 
 export const getUnlistedPostBySlugFromNotion = async (

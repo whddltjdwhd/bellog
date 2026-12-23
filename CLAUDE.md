@@ -173,8 +173,7 @@ import { getAllPosts } from '@/lib/posts';
 const posts = await getAllPosts();
 
 // 특정 포스트 가져오기
-import { getPostBySlugFromNotion } from '@/lib/notion';
-const post = await getPostBySlugFromNotion('slug');
+const post = posts.find((p) => p.slug === 'slug');
 
 // 포스트 콘텐츠 렌더링
 import { getPostRecordMap } from '@/lib/notion';

@@ -1,5 +1,4 @@
 export const SITE_URL = "https://www.castle-bell.site";
-export const SITE_NAME = "Bellog";
 export const SITE_AUTHOR = "Castle Bell";
 
 export const GISCUS_CONFIG = {

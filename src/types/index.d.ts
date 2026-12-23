@@ -16,11 +16,3 @@ export interface TagProps {
   selected?: boolean;
   counts: number;
 }
-
-export type headerDepth = 1 | 2 | 3;
-
-export interface Section {
-  id: string;
-  text: string;
-  depth: headerDepth;
-}

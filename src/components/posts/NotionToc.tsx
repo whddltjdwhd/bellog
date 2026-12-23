@@ -1,31 +1,16 @@
 "use client";
 
-import { ExtendedRecordMap, PageBlock } from "notion-types";
-import {
-  getBlockValue,
-  getPageTableOfContents,
-  TableOfContentsEntry,
-} from "notion-utils";
+import type { TableOfContentsEntry } from "notion-utils";
 import useScrollSpy from "@/hooks/useScrollSpy";
 import { cn } from "@/lib/utils";
 import { HEADER_OFFSET } from "@/constants/ui";
 
 interface NotionTocProps {
-  recordMap: ExtendedRecordMap;
+  tableOfContents: TableOfContentsEntry[];
 }
 
-const NotionToc = ({ recordMap }: NotionTocProps) => {
+const NotionToc = ({ tableOfContents }: NotionTocProps) => {
   const activeId = useScrollSpy();
-
-  // recordMap에서 rootPageId를 가져옵니다.
-  const rootPageId = Object.keys(recordMap.block)[0];
-  // rootPageId를 사용하여 해당 페이지 블록을 가져옵니다.
-  const page = getBlockValue(recordMap.block[rootPageId]?.value);
-
-  let tableOfContents: TableOfContentsEntry[] = [];
-  if (page) {
-    tableOfContents = getPageTableOfContents(page as PageBlock, recordMap);
-  }
 
   // 제목(header, sub_header, sub_sub_header) 블록이 없는 글은 빈 Contents 박스를 그리지 않는다.
   if (tableOfContents.length === 0) return null;
@@ -56,7 +41,7 @@ const NotionToc = ({ recordMap }: NotionTocProps) => {
         Contents
       </h2>
       <ul className="space-y-1">
-        {tableOfContents.map((toc: TableOfContentsEntry) => {
+        {tableOfContents.map((toc) => {
           const parsedId = toc.id.replace(/-/g, ""); // 하이픈 제거
 
           return (

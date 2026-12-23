@@ -151,13 +151,15 @@ export function InteractiveCard() {
 
 ```typescript
 // app/posts/[slug]/page.tsx (Server Component)
-import { getPostBySlug } from '@/lib/posts';
+import { getAllPosts } from '@/lib/posts';
 import { NotionToc } from '@/components/posts/NotionToc'; // Client
 import { PostNavigation } from '@/components/posts/PostNavigation'; // Client
 import { PostRenderer } from '@/components/posts/PostRenderer'; // Server
 
 export default async function PostPage({ params }) {
-  const post = await getPostBySlug(params.slug);
+  const { slug } = await params;
+  const posts = await getAllPosts();
+  const post = posts.find((p) => p.slug === slug);
 
   return (
     <div>

@@ -8,6 +8,7 @@ import PostRenderer from "@/components/posts/PostRenderer";
 import NotionToc from "@/components/posts/NotionToc";
 import ScrollProgress from "@/components/common/ProgressBar";
 import { getPostRecordMap } from "@/lib/notion";
+import { getTableOfContents } from "@/lib/table-of-contents";
 import { SITE_URL, SITE_AUTHOR } from "@/constants/site";
 
 export async function generateStaticParams() {
@@ -109,7 +110,10 @@ export default async function Page({ params }: PageProps) {
     <article className="w-full flex flex-col justify-center items-center mt-[100px] mb-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          // 제목이나 설명에 </script>가 있어도 태그가 닫히지 않게 이스케이프
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <ScrollProgress />
       <section className="relative w-full max-w-[1300px] grid grid-cols-1 md:grid-cols-12 gap-4">
@@ -140,7 +144,7 @@ export default async function Page({ params }: PageProps) {
           )}
         </main>
         <aside className="hidden md:block md:col-span-3 sticky top-32 h-fit py-8 pr-3">
-          <NotionToc recordMap={recordMap} />
+          <NotionToc tableOfContents={getTableOfContents(recordMap)} />
         </aside>
       </section>
     </article>
