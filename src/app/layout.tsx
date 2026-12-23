@@ -80,6 +80,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" suppressHydrationWarning>
+      <head>
+        <link
+          rel="preconnect"
+          href="https://cdn.jsdelivr.net"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="bg-background text-foreground w-full flex flex-col justify-center items-center font-sans">
         <Providers>
           <Navbar />
