@@ -70,6 +70,16 @@
   padding: 0;
 }
 
+/* 제목은 PostHeader가 그린다. 라이브러리는 빈 h1을 남긴다 */
+.notion-title {
+  display: none;
+}
+
+/* flex에서는 위아래 여백이 겹치지 않고 더해진다 */
+.notion-page-content-inner {
+  display: block;
+}
+
 .notion-page-content-inner > :first-child {
   margin-top: 0;
 }
@@ -104,8 +114,11 @@
 }
 
 .notion-header-anchor {
-  top: 0;
-  scroll-margin-top: 32px;
+  top: -32px;
+}
+
+.notion-hash-link:focus-visible {
+  opacity: 1;
 }
 
 .notion-h1,

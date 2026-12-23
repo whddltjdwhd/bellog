@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { Post } from "@/types";
+import PostNavCard from "@/components/posts/PostNavCard";
+import type { Post } from "@/types";
 
 interface PostNavigationProps {
   prev: Post | null;
@@ -7,59 +7,15 @@ interface PostNavigationProps {
 }
 
 export default function PostNavigation({ prev, next }: PostNavigationProps) {
-  if (!prev && !next) {
-    return null;
-  }
+  if (!prev && !next) return null;
 
   return (
-    <nav className="mt-16 pt-8 border-t border-[var(--border)]">
-      <div className="flex flex-col sm:flex-row justify-between gap-4">
-        {prev ? (
-          <Link
-            href={`/posts/${prev.slug}`}
-            className="group flex-1 p-4 rounded-lg border border-border hover:border-primary/20 hover:bg-accent/40 transition-all duration-200"
-          >
-            <div className="text-sm text-muted-foreground mb-1">
-              이전 글
-            </div>
-            <div className="flex items-center gap-2">
-              <div>
-                <h3 className="font-medium text-foreground text-sm sm:text-base md:text-lg transition-colors break-keep">
-                  {prev.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-1 line-clamp-2 break-keep">
-                  {prev.description}
-                </p>
-              </div>
-            </div>
-          </Link>
-        ) : (
-          <div className="flex-1"></div>
-        )}
-
-        {next ? (
-          <Link
-            href={`/posts/${next.slug}`}
-            className="group flex-1 p-4 rounded-lg border border-border hover:border-primary/20 hover:bg-accent/40 transition-all duration-200 text-right"
-          >
-            <div className="text-sm text-muted-foreground mb-1">
-              다음 글
-            </div>
-            <div className="flex items-center justify-end gap-2">
-              <div>
-                <h3 className="font-medium text-foreground text-sm sm:text-base md:text-lg transition-colors break-keep">
-                  {next.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-1 line-clamp-2 break-keep">
-                  {next.description}
-                </p>
-              </div>
-            </div>
-          </Link>
-        ) : (
-          <div className="flex-1"></div>
-        )}
-      </div>
+    <nav
+      aria-label="다른 글"
+      className="page-inset page-grid w-full gap-y-4 pt-[clamp(72px,7vw,112px)]"
+    >
+      {prev && <PostNavCard post={prev} direction="prev" />}
+      {next && <PostNavCard post={next} direction="next" />}
     </nav>
   );
 }

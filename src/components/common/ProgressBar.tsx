@@ -37,7 +37,7 @@ export default function ScrollProgress() {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 w-full h-1 z-50 bg-transparent">
+    <div className="fixed top-0 left-0 w-full h-[3px] z-50 bg-transparent">
       <div
         ref={barRef}
         style={{ transform: "scaleX(0)" }}
