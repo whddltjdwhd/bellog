@@ -1,19 +1,15 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
 import Giscus from "@giscus/react";
 import { GISCUS_CONFIG } from "@/constants/site";
+import { useIsMounted } from "@/hooks/useIsMounted";
 
 export default function GiscusComments() {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const isMounted = useIsMounted();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
+  if (!isMounted) {
     return <div className="h-32" />; // 로딩 중 placeholder
   }
 
