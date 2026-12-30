@@ -241,7 +241,7 @@ export async function POST(request: Request) {
   }
 
   // Invalidate cache
-  revalidateTag('notion');
+  revalidateTag('notion', { expire: 0 });
 
   return Response.json({
     revalidated: true,
@@ -569,7 +569,7 @@ const [recordMap1, recordMap2] = await Promise.all([
 revalidatePath(`/posts/${slug}`);
 
 // Instead of everything
-revalidateTag('notion');
+revalidateTag('notion', { expire: 0 });
 ```
 
 ## Common Patterns
@@ -655,7 +655,7 @@ import { NotionRenderer } from 'react-notion-x';
 <NotionRenderer recordMap={recordMap} />
 
 // Invalidate cache
-revalidateTag('notion');
+revalidateTag('notion', { expire: 0 });
 
 // Environment variables
 NOTION_API_KEY
