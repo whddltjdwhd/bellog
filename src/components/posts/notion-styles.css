@@ -156,7 +156,8 @@
   padding: 0;
 }
 
-/* 번호 목록은 항목마다 따로 그려지기도 해서 항목 간격과 맞춘다 */
+/* 최상위 항목은 하나마다 목록이 따로 그려져서 항목 간격과 맞춘다 */
+.notion-list-disc + .notion-list-disc,
 .notion-list-numbered + .notion-list-numbered {
   margin-top: -12px;
 }
