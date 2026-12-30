@@ -2,6 +2,7 @@ import { Client } from "@notionhq/client";
 import { NotionAPI } from "notion-client";
 import { ExtendedRecordMap } from "notion-types";
 import { getBlockValue } from "notion-utils";
+import { fillEmptyQuoteTitle } from "@/lib/fill-empty-quote-title";
 import { Post } from "@/types";
 import {
   PageObjectResponse,
@@ -109,7 +110,7 @@ export const getPostRecordMap = async (
       const recordMap = await notionX.getPage(pageId, {
         fetchCustomEmojis: false,
       });
-      return removeCrdtData(recordMap);
+      return fillEmptyQuoteTitle(removeCrdtData(recordMap));
     } catch (error) {
       lastError = error;
       if (attempt < maxAttempts) {

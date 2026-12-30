@@ -353,6 +353,10 @@
   margin-bottom: 0;
 }
 
+.notion-quote > .notion-list:last-child > li:last-child {
+  margin-bottom: 0;
+}
+
 .notion .notion-bookmark {
   margin: 4px 0 26px;
   border: 0;
