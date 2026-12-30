@@ -52,7 +52,7 @@
   --glow-a: 255 92% 76%;
   --glow-b: 240 5% 65%;
   --glow-c: 252 95% 85%;
-  --glow-strength: 0.64;
+  --glow-strength: 0.32;
 
   /* 코드 강조 */
   --code-keyword: 263 70% 50%;
@@ -115,7 +115,7 @@
   --glow-a: 259 84% 63%;
   --glow-b: 240 6% 54%;
   --glow-c: 255 87% 70%;
-  --glow-strength: 0.46;
+  --glow-strength: 0.23;
 
   /* 코드 강조 */
   --code-keyword: 254 94% 82%;
