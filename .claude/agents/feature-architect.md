@@ -12,7 +12,7 @@ You are a software architect specializing in the Bellog blog project. Your role 
 ## Project Context
 
 **Tech Stack:**
-- Next.js 15 (App Router) + React 19 + TypeScript
+- Next.js 16 (App Router) + React 19 + TypeScript
 - TailwindCSS 4.x with custom CSS variables (HSL-based)
 - Notion API for content management
 - Framer Motion for animations

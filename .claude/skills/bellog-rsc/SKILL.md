@@ -283,7 +283,7 @@ export async function POST(request: Request) {
     return Response.json({ message: 'Invalid' }, { status: 401 });
   }
 
-  revalidateTag('notion'); // Invalidate all Notion caches
+  revalidateTag('notion', { expire: 0 }); // Invalidate all Notion caches
 
   return Response.json({ revalidated: true });
 }
