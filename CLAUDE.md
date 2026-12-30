@@ -4,11 +4,11 @@
 
 ## 프로젝트 개요
 
-**Bellog**는 Next.js 15와 Notion을 기반으로 한 현대적인 개인 블로그입니다.
+**Bellog**는 Next.js 16과 Notion을 기반으로 한 현대적인 개인 블로그입니다.
 
 ### 기술 스택
 
-- **Frontend:** Next.js 15 (App Router) + React 19 + TypeScript
+- **Frontend:** Next.js 16 (App Router) + React 19 + TypeScript
 - **Styling:** TailwindCSS 4.x with custom HSL CSS variables
 - **Animation:** Framer Motion
 - **CMS:** Notion (Headless CMS)

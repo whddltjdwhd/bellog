@@ -4,7 +4,7 @@ import { NotionRenderer } from "react-notion-x";
 import { useTheme } from "next-themes";
 import { ExtendedRecordMap } from "notion-types";
 
-import { useState, useEffect, useMemo } from "react";
+import { useMemo } from "react";
 
 // core styles shared by all of react-notion-x (required)
 import "react-notion-x/src/styles.css";
@@ -20,6 +20,7 @@ import Link from "next/link";
 import { OptimizedNotionImage } from "./OptimizedNotionImage";
 import { ImageDimensionsProvider } from "./ImageDimensionsContext";
 import { extractImageDimensions } from "@/lib/extract-image-dimensions";
+import { useIsMounted } from "@/hooks/useIsMounted";
 
 const PostCode = dynamic(() => import("./PostCode"));
 
@@ -47,11 +48,7 @@ interface PostRendererProps {
 
 const PostRenderer = ({ recordMap }: PostRendererProps) => {
   const { resolvedTheme } = useTheme();
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useIsMounted();
 
   const isDarkMode = isMounted && resolvedTheme === "dark";
 

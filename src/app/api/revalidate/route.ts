@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import {  revalidateTag } from "next/cache";
+import { revalidateTag } from "next/cache";
 
 export async function POST(request: NextRequest) {
   try {
@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     // we revalidate the 'notion' tag.
     // This invalidates the Data Cache for all posts, which in turn
     // invalidates the Full Route Cache for pages that use this data.
-    revalidateTag("notion");
+    revalidateTag("notion", { expire: 0 });
 
     return NextResponse.json("Revalidation triggered");
   } catch (error) {
